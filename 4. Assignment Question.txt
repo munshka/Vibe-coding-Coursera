@@ -1,0 +1,77 @@
+1.
+Question 1
+Scenario
+
+You are working as a senior software engineer at NovaTech Solutions, a growing product-based company aiming to accelerate its development lifecycle using AI-powered tools. The engineering team is facing increasing pressure to deliver features faster while maintaining code quality, security, and scalability.
+
+The current development workflow presents several challenges:
+
+1. Lack of Structured AI Development Strategy
+
+Developers are experimenting with AI tools, but without a clear workflow.
+
+No defined approach to integrating AI into daily development tasks.
+
+Limited understanding of how AI can improve productivity and code quality.
+
+You are required to design a structured AI-assisted development strategy using Claude Code that aligns with engineering goals and improves efficiency.
+
+2. Manual and Inefficient Development Workflows
+
+Developers spend time writing repetitive boilerplate code.
+
+Debugging and refactoring processes are slow and inconsistent.
+
+Integration with external tools and APIs requires manual effort.
+
+No unified workflow for using AI across coding, debugging, and testing.
+
+You are expected to design autonomous workflows using Claude Code and extend capabilities using MCP to integrate external tools and APIs.
+
+3. Security, Reliability, and Production Readiness Challenges
+
+AI-generated code is not consistently validated before deployment.
+
+No clear process for testing, reviewing, or securing AI outputs.
+
+Lack of governance around AI usage in development workflows.
+
+You must design a secure and reliable approach to using AI in development, ensuring proper validation, testing, and compliance with best practices.
+
+To address these challenges, NovaTech plans to implement an AI-powered development system using:
+Claude Code for autonomous coding
+
+MCP (Model Context Protocol) for tool and API integration
+
+Git for version control and collaboration
+
+Testing and validation strategies for production readiness
+
+Your Task
+
+Write a strategic implementation plan (~500–600 words) describing how you would design and deploy this AI-driven development system.
+
+Guiding Points to Cover
+1. Workflow Design and Tools
+Explain how Claude Code will be used for coding, debugging, and task execution
+
+Describe how MCP enables integration with APIs, databases, or external tools
+
+2. Strategic AI Applications
+Explain how AI improves productivity, reduces manual effort, and enhances developer efficiency
+
+Describe how developers collaborate with AI (human-AI workflow model)
+
+3. Optimization and Monitoring
+Define key performance metrics (e.g., development speed, error reduction, code quality)
+
+Explain how workflows will be refined over time
+
+4. Security, Governance, and Best Practices
+Explain how AI-generated code will be tested and validated
+
+Describe measures to prevent misuse (e.g., prompt injection and unsafe code)
+
+Define human oversight for critical decisions
+
+Ensure secure handling of code and sensitive data

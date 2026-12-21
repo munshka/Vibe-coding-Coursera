@@ -1,0 +1,114 @@
+1.
+Question 1
+Scenario
+
+You are working as a Full-Stack Developer at AppNova Solutions, a growing software company that builds web applications for startups and enterprise clients. As project demand increases, the team has started using AI-powered platforms like Bolt.new, Replit, and Lovable to accelerate development.
+
+However, the current development process faces several challenges:
+
+1. Application Development Challenges
+Developers use inconsistent prompts, resulting in incomplete or poorly structured applications.
+
+AI-generated applications often lack clear user flows, backend logic, or integration between components.
+
+Teams spend additional time correcting and refining AI-generated outputs.
+
+There is no standard approach to building applications using AI tools.
+
+2. Debugging and Deployment Challenges
+AI-generated code is not always tested or validated before deployment.
+
+Developers manually debug errors, slowing down delivery timelines.
+
+Deployment workflows are inconsistent across projects.
+
+Applications often fail during testing due to missing logic or poor structure.
+
+3. Full-Stack Integration Challenges
+Frontend, backend, and database components are not seamlessly integrated.
+
+Authentication and security are often added as an afterthought.
+
+Applications lack scalability and performance optimization.
+
+There is no clear workflow connecting prototyping, development, and deployment.
+
+To address these issues, AppNova Solutions wants to design an AI-powered full-stack development strategy using the tools and concepts covered in this course.
+
+The system should use:
+
+Bolt.new for prompt-driven application generation and rapid prototyping
+
+Replit for debugging, testing, and deployment workflows
+
+Lovable for full-stack integration including UI, backend, database, and authentication
+
+Supabase (or similar) for database and user management
+
+Prompt engineering techniques for structured and reliable application generation
+
+ The system must ensure quality, scalability, security, and human validation at every stage.
+
+Your Task
+Write a strategic implementation plan (500-600 words) describing how you would design and implement an AI-powered full-stack development workflow for AppNova Solutions.
+
+Note: Upload the Project File in .txt format.
+
+Guiding Points to Cover
+1. Workflow Design and Tool Integration
+Explain how Bolt.new, Replit, and Lovable will work together across the development lifecycle.
+
+Describe how:
+
+Bolt will be used for application generation and prototyping
+
+Replit will support debugging, testing, and deployment
+
+Lovable will enable full-stack integration and system design
+
+Explain how prompt engineering (structured prompts, role-based prompting, iterative refinement) improves application quality.
+
+2. Strategic AI Applications
+Explain how AI will support:
+
+Application generation using prompt-driven workflows
+
+Improving UI design and user experience
+
+Building backend logic and workflows
+
+Integrating databases and managing application data
+
+Implementing authentication and access control
+
+Accelerating development cycles while maintaining quality
+
+Describe how iterative prompting and validation improve reliability.
+
+3. Optimization and Monitoring
+Identify key performance metrics such as:
+
+Reduction in development time
+
+Improvement in application quality
+
+Faster debugging and deployment cycles
+
+Consistency of application structure
+
+Developer productivity and efficiency
+
+Explain how feedback from developers will be used to refine prompts and workflows over time.
+
+4. Quality, Security, and Best Practices
+Describe how you will ensure:
+
+Validation of AI-generated code before deployment
+
+Secure authentication and data handling
+
+Scalable application architecture
+
+Human review and testing of outputs
+
+Responsible and controlled use of AI in development workflows

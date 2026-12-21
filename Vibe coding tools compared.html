@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vibe coding tools compared</title>
+<meta name="claude:search" content="A comparison guide to seven AI vibe coding tools: GitHub Copilot, Cursor, Google Antigravity, Bolt.new, Replit, Lovable and Claude Code. It ranks them, shows which to pick for each job, and compares where they run, integration with existing code, security, free plans and paid prices in a side-by-side table. Styled like a control-room readout with ranked bars and a large ruled matrix.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16191c);--panel:light-dark(#d5dbe0,#22272c);--ink:light-dark(#0b0c0d,#eef1f3);--mute:light-dark(#4a5258,#a7b0b7);--line:light-dark(#b9c1c8,#3a4148);--red:#e8251a;--card:light-dark(#ffffff,#1c2024)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:700;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(24px,3.2vw,34px);margin-bottom:8px}h3{font-size:18px}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--mute);max-width:70ch;margin:8px 0 0}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+a{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--panel)}
+.top h1{max-width:20ch}
+.nav{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px;font-weight:600;font-size:15px}
+.nav a{text-decoration:none;border-bottom:2px solid var(--red);padding-bottom:2px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:28px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.board{background:var(--card);padding:22px;border:1px solid var(--line)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 16px}
+.tabs button{font:600 14px Inter,sans-serif;min-height:44px;padding:0 14px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabs button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.row{display:grid;grid-template-columns:22px 118px minmax(0,1fr) 40px;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.rk{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:700;color:var(--mute)}
+.nm{font-weight:600;font-size:15px}
+.bar{height:14px;background:var(--panel)}
+.bar i{display:block;height:100%;background:var(--ink)}
+.row.lead .bar i{background:var(--red)}
+.sc{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:700;text-align:right}
+.why{color:var(--mute);font-size:14px;margin:10px 0 0}
+.jobs{display:grid;gap:0}
+.job{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.job:first-of-type{border-top:2px solid var(--ink)}
+.job b{font-weight:600}
+.job span{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:700}
+.job small{display:block;color:var(--mute);font-size:13px;font-family:Inter;font-weight:400}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+</style>
+<header class="band top">
+<div class="wrap">
+<h1>No single winner: Claude Code, Copilot and Cursor lead for real code, Lovable and Bolt for building apps without coding</h1>
+<p class="lede">Seven vibe coding tools ranked and compared on use cases, where they run, how they fit your code, security and price. Prices checked December 2026.</p>
+<nav class="nav scroll"><a href="#rank">Ranking</a><a href="#matrix">Full comparison</a><a href="#price">Prices</a><a href="#security">Security</a><a href="#combo">Using them together</a><a href="#changes">2026 changes</a></nav>
+<div class="grid" id="rank">
+<section class="board">
+<h3>Overall ranking</h3>
+<div class="tabs" role="group" aria-label="Ranking audience">
+<button id="t-dev" aria-pressed="true">For developers</button>
+<button id="t-non" aria-pressed="false">For non-coders</button>
+<button id="t-val" aria-pressed="false">Best value</button>
+</div>
+<div id="bars"></div>
+<p class="why" id="why"></p>
+<p class="note">Scores out of 10 are my judgement, not a benchmark. I am Claude, made by Anthropic, so weigh my placing of Claude Code with that in mind.</p>
+</section>
+<section>
+<h3>Pick by the job</h3>
+<div class="jobs" style="margin-top:12px">
+<div class="job"><b>Fix bugs or refactor across a big repo</b><span>Claude Code<small>or Cursor</small></span></div>
+<div class="job"><b>Everyday autocomplete in your company's IDE</b><span>GitHub Copilot<small>cheapest, most widely approved</small></span></div>
+<div class="job"><b>Clickable demo for a client in an hour</b><span>Bolt<small>or Lovable</small></span></div>
+<div class="job"><b>MVP with login, database and hosting</b><span>Lovable<small>or Replit</small></span></div>
+<div class="job"><b>Learn, build and host in one browser tab</b><span>Replit</span></div>
+<div class="job"><b>Run several agents in parallel for free</b><span>Antigravity</span></div>
+<div class="job"><b>Python, SQL and data pipelines on company servers</b><span>Claude Code or Copilot<small>keep company data out of cloud app builders</small></span></div>
+<div class="job"><b>Team rollout with policies and audit logs</b><span>Copilot Business<small>or Claude Code Team/Enterprise</small></span></div>
+</div>
+</section>
+</div>
+</div>
+</header>
+
+<style>
+.seg{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 0 18px}
+.seg label{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:600;font-size:15px;cursor:pointer}
+.seg input{width:20px;height:20px;accent-color:var(--red)}
+.mx{border-collapse:collapse;width:100%;min-width:980px;font-size:14px;line-height:1.45}
+.mx th,.mx td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+.mx thead th{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-size:16px;border-bottom:2px solid var(--ink);background:var(--bg)}
+.mx th[scope=row]{position:sticky;left:0;background:var(--bg);width:150px;font-weight:600;font-size:13px;color:var(--mute)}
+.mx td.hl{font-weight:600}
+.mx .hide{display:none}
+.kind{display:block;font:500 12px Inter;color:var(--mute);margin-top:2px}
+</style>
+<section class="band" id="matrix">
+<div class="wrap">
+<h2>Side by side, every detail</h2>
+<p class="lede">Untick tools to compare just two or three. Scroll sideways on a phone; the left column stays put.</p>
+<div class="seg" id="pick"></div>
+<div class="scroll"><table class="mx" id="mx"></table></div>
+</div>
+</section>
+
+<style>
+.pb{display:grid;grid-template-columns:150px minmax(0,1fr) 70px;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.pb .bar{height:22px}
+.pb .v{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:700;text-align:right;font-size:18px}
+.pb small{grid-column:2/4;color:var(--mute);font-size:13px;margin-top:-6px}
+.twocol{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:36px;margin-top:18px}
+@media(max-width:860px){.twocol{grid-template-columns:minmax(0,1fr)}}
+.free{width:100%;border-collapse:collapse;font-size:14px}
+.free th,.free td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.free thead th{border-bottom:2px solid var(--ink);font-family:"Inter Tight",Inter,system-ui,sans-serif}
+</style>
+<section class="band" id="price" style="background:var(--panel)">
+<div class="wrap">
+<h2>Copilot is the cheapest paid plan; Bolt and Lovable cost more and charge by usage</h2>
+<p class="lede">Cheapest paid plan for one person, per month, billed monthly. Every tool except Copilot Pro also meters usage, so heavy agent work costs more.</p>
+<div class="twocol">
+<div id="pbars"></div>
+<div>
+<h3 style="margin-bottom:8px">Free plan and top tiers</h3>
+<div class="scroll"><table class="free" id="free"></table></div>
+</div>
+</div>
+</div>
+</section>
+
+<style>
+.sec{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 28px;margin-top:16px}
+.sc2{padding:16px 0;border-top:2px solid var(--ink)}
+.sc2 .lv{font:700 13px Inter;padding:2px 8px;display:inline-block;margin:6px 0;border:1px solid var(--ink)}
+.sc2 .lv.hi{background:var(--ink);color:var(--bg)}
+.sc2 .lv.lo{border-color:var(--red);color:var(--red)}
+.sc2 p{margin:4px 0 0;font-size:15px}
+.rules{margin:26px 0 0;padding-left:20px;max-width:80ch}
+.rules li{margin:6px 0}
+</style>
+<section class="band" id="security">
+<div class="wrap">
+<h2>For company code, local tools with admin controls are safest</h2>
+<p class="lede">Rating is for putting your employer's code and data through the tool. The browser app builders are fine for public or personal projects but need more care with private data.</p>
+<div class="sec" id="sec"></div>
+<h3 style="margin-top:30px">Rules that apply to every tool</h3>
+<ul class="rules">
+<li>Never paste passwords, API keys, customer data or production connection strings into a prompt.</li>
+<li>Do not give an AI agent write access to a production database. Use a dev copy.</li>
+<li>Read every diff before you merge, and run tests and a secret scanner in CI.</li>
+<li>Turn on row-level security in Supabase before an AI-built app goes live.</li>
+<li>Check whether your plan lets the vendor train on your code, and switch it off if you can.</li>
+<li>Use your company's approved tool for work code, even if a personal tool is better.</li>
+</ul>
+</div>
+</section>
+
+<style>
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:20px}
+@media(max-width:760px){.flow{grid-template-columns:minmax(0,1fr)}}
+.st{padding:18px 18px 18px 0;border-top:6px solid var(--ink);position:relative}
+.st:nth-child(2){border-top-color:var(--red)}
+.st h3{margin:10px 0 4px}
+.st p{margin:0;font-size:15px;color:var(--mute)}
+.st b{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-size:14px;color:var(--mute)}
+</style>
+<section class="band" id="combo" style="background:var(--panel)">
+<div class="wrap">
+<h2>The tools work best together, not as rivals</h2>
+<p class="lede">A common setup: generate the first version in a browser builder, then move the code to GitHub and finish it with a developer tool.</p>
+<div class="flow">
+<div class="st"><b>Step 1, Idea</b><h3>Bolt or Lovable</h3><p>Prototype screens, flows and a database from a prompt. Show users early.</p></div>
+<div class="st"><b>Step 2, Export</b><h3>GitHub</h3><p>Sync or push the generated code to a repository you own.</p></div>
+<div class="st"><b>Step 3, Harden</b><h3>Claude Code or Cursor</h3><p>Refactor, add tests, fix security and connect real services in your own environment.</p></div>
+<div class="st"><b>Step 4, Maintain</b><h3>Copilot or Replit</h3><p>Copilot reviews pull requests and helps daily edits; Replit can host and redeploy small apps.</p></div>
+</div>
+</div>
+</section>
+
+<style>
+.chg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;margin-top:16px}
+.chg div{border-top:2px solid var(--red);padding-top:12px}
+.chg p{margin:6px 0 0;font-size:15px}
+.src{font-size:13px;color:var(--mute);margin-top:34px;columns:2 280px}
+.src a{display:block;margin:3px 0;break-inside:avoid}
+</style>
+<section class="band" id="changes">
+<div class="wrap">
+<h2>Prices and owners changed a lot in 2026</h2>
+<div class="chg">
+<div><h3>Cursor is now owned by SpaceX/xAI</h3><p>New customers buy it through The X Subscription, and the docs now call it Grok Build. Plans include Grok and Composer models; Claude, GPT and Gemini are billed separately at API prices on Premium and above. Older Pro plans still work but can't be bought again.</p></div>
+<div><h3>Copilot moved to usage-based billing</h3><p>Since June 2026, monthly plans spend AI Credits instead of premium requests. Base prices did not change. New sign-ups paused in April and began reopening on 17 June, alongside a new $100 Max plan.</p></div>
+<div><h3>Antigravity limits keep moving</h3><p>Google sells no separate Antigravity plan; you get more quota through Google AI plans. Users have complained about limits being cut and about the lack of published numbers.</p></div>
+<div><h3>Replit dropped Core to $20 and replaced Teams</h3><p>Pro, at $100 a month for up to 15 builders, replaced the Teams plan in February 2026.</p></div>
+</div>
+<div class="src">
+<a href="https://docs.github.com/en/copilot/get-started/plans">GitHub Copilot plans</a>
+<a href="https://github.blog/changelog/2026-06-17-copilot-individual-plan-sign-ups-are-reopening/">Copilot sign-ups reopening</a>
+<a href="https://docs.grok.com/build/agents-window/models-and-pricing">Grok Build (Cursor) models and pricing</a>
+<a href="https://agentpedia.codes/blog/cursor-pricing-x-subscription-plans-guide">Cursor X Subscription plans guide</a>
+<a href="https://antigravity.google/pricing">Google Antigravity pricing</a>
+<a href="https://www.bolt.new/pricing">Bolt.new pricing</a>
+<a href="https://replit.com/blog/pro-plan">Replit Pro plan and Core price</a>
+<a href="https://docs.lovable.dev/introduction/subscription-plans">Lovable subscription plans</a>
+<a href="https://support.claude.com/en/articles/11145838">Claude Code with Pro or Max</a>
+<a href="https://support.claude.com/en/articles/11049741">Claude Max plan</a>
+</div>
+<p class="note">Prices in US dollars before tax, checked 21 December 2026. They change often, so confirm on each vendor's pricing page before you pay.</p>
+</div>
+</section>
+
+<script>
+{
+const T=["Claude Code","Cursor","GitHub Copilot","Antigravity","Replit","Lovable","Bolt"];
+const K=["Agentic coding tool","AI code editor (Grok Build)","AI pair programmer","Agent-first IDE","Cloud IDE + agent","Chat-to-app builder","Prompt-to-app builder"];
+const R=[
+["What it is","Anthropic's agent that reads your repo, edits files, runs commands and tests","AI-first editor forked from VS Code; now owned by SpaceX/xAI","AI built into GitHub and your existing IDE: completions, chat, agent mode, cloud agent","Google's IDE, desktop app and CLI where agents plan, code and test in a browser","Browser IDE plus Replit Agent that builds, runs and hosts apps","Builds full-stack web apps (React + Supabase) from chat","Generates and runs full-stack apps in the browser from one prompt"],
+["Desktop or web","Terminal, VS Code and JetBrains, desktop app, web, mobile","Desktop app (Windows, Mac, Linux), CLI, cloud agents","VS Code, Visual Studio, JetBrains, Vim/Neovim, Eclipse, Xcode, github.com, CLI","Desktop app and IDE (VS Code fork), CLI, IDE extensions, SDK","Web, plus desktop and mobile apps; code runs on Replit's servers","Web only","Web only"],
+["Works with your existing code","Yes: any local repo, any language","Yes: opens any local folder","Yes: any repo in your IDE or on GitHub","Yes: local folders","Yes, by GitHub import, but it runs on Replit","Limited: GitHub sync for Lovable projects; poor fit for big existing apps","Limited: GitHub import; best for new projects"],
+["Best use cases","Multi-file features, refactors, debugging, automation, CI jobs","Daily coding with fast autocomplete plus agent edits","Inline completions, chat, pull request reviews","Parallel agents on features with browser testing","Learning, quick apps with hosting, demos","MVPs and internal tools with UI, database and login","Fast prototypes, landing pages, demos"],
+["Use it when","You can read code and want an agent to finish whole tasks you review","You want one AI-native editor and are happy with Grok-first plans","Your team is on GitHub or needs a cheap, approved assistant","You want a free agentic IDE and like Google's ecosystem","You want build, run and deploy in one tab with no setup","Non-coders or designers need a working app with sign-in fast","You need something clickable within an hour"],
+["Avoid when","You can't review code, or want to build by clicking","You use JetBrains, or rely on Claude or GPT (extra cost on new plans)","You want a fully autonomous agent for large multi-step work","You need predictable quotas or JetBrains support","Large codebases, strict data rules, or heavy agent use on a budget","Complex backends, non-React stacks, large existing apps","Production apps with complex logic; long projects burn tokens"],
+["Skill needed","Intermediate to expert","Intermediate","Beginner to expert","Intermediate","Beginner to intermediate","Beginner","Beginner"],
+["Hosting and database built in","No, uses your stack","No","No","No","Yes: hosting, database, auth","Yes: Lovable Cloud or Supabase, auth, hosting","Yes: hosting, Bolt Cloud or Supabase"],
+["AI models","Claude models","Grok and Composer included; Claude, GPT, Gemini billed at API prices","OpenAI, Anthropic and Google models, depending on plan","Gemini; Claude models on higher plans","Chosen by Replit","Chosen by Lovable","Chosen by Bolt"],
+["Integrations","MCP, hooks, slash commands, subagents, GitHub Actions","MCP, skills, hooks","MCP, GitHub Actions, extensions","Browser use, subagents, scheduled tasks","GitHub, connectors, deployments","Supabase, Stripe, GitHub, connectors","Supabase, Stripe, GitHub, Figma import"],
+["Security and privacy","Runs on your machine with permission prompts; Team/Enterprise data not used for training","Privacy mode; owner changed in 2026, so re-check data terms","Content exclusion, audit logs, org policies, public-code filter on Business/Enterprise","Agents act in terminal and browser on their own; Business runs under Google Cloud terms","Code and secrets live on Replit; keep agents away from production","SSO on Business; you must set Supabase row-level security","Code lives in Bolt's cloud; review generated apps before launch"],
+["Free plan","No: Claude Free excludes Claude Code","Yes: limited Agent and Chat, no third-party models","Yes: up to 2,000 completions plus limited AI credits","Yes: Individual tier, weekly quota","Yes: Starter, limited Agent","Yes: 5 credits a day, up to 30 a month","Yes: 1M tokens a month, 300K a day"],
+["Paid price (individual)","Pro $20 ($17 yearly), Max $100, top tier $200","Plus $8, Premium $30, Super $100, Ultra $200","Pro $10, Pro+ $39, Max $100","More quota through Google AI Pro and Ultra","Core $20, Pro $100 (up to 15 builders)","Pro $25 (100 credits), Business $50","Lite $9, Pro $25 (10M tokens)"],
+["Team price","Team and Enterprise plans","Teams per seat, Enterprise","Business $19/user, Enterprise $39/user","Business from $30/seat via Google Cloud","Pro $100 flat, Enterprise custom","Business $50, Enterprise custom","Teams $30/member, Enterprise custom"],
+["How usage is billed","5-hour and weekly limits shared with Claude chat","Weekly Grok pool; other models pay-as-you-go","Usage-based AI Credits since June 2026","Quota refreshed every 5 hours and weekly, extra credits after","Effort-based credits; Agent planning counts","Credits per message, top-ups","Tokens; big projects use them fast"],
+["Lock-in","None: your repo, your files","Low: plain files","None","Low","Medium: hosting tied to Replit","Medium: GitHub sync, Supabase","Medium: download or GitHub"]
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const mx=document.getElementById("mx"),pick=document.getElementById("pick");
+pick.innerHTML=T.map((t,i)=>`<label><input type="checkbox" id="c${i}" checked> ${esc(t)}</label>`).join("");
+const draw=()=>{const on=T.map((_,i)=>document.getElementById("c"+i).checked);
+mx.innerHTML=`<thead><tr><th scope="col" style="position:sticky;left:0;z-index:1">&nbsp;</th>${T.map((t,i)=>`<th scope="col" class="${on[i]?"":"hide"}">${esc(t)}<span class="kind">${esc(K[i])}</span></th>`).join("")}</tr></thead><tbody>${R.map(r=>`<tr><th scope="row">${esc(r[0])}</th>${r.slice(1).map((c,i)=>`<td class="${on[i]?"":"hide"}">${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody>`;};
+pick.addEventListener("change",draw);draw();
+addEventListener("claude:export",e=>e.detail.setRows("#mx",R.map(r=>Object.fromEntries([["Attribute",r[0]],...T.map((t,i)=>[t,r[i+1]])]))));
+
+const S={dev:{why:"For developers on real codebases: how well each tool handles large repos, reviewable changes and team workflows.",d:[["Claude Code",9.2],["GitHub Copilot",8.6],["Cursor",8.5],["Antigravity",7.8],["Replit",6.8],["Lovable",6.0],["Bolt",5.8]]},
+non:{why:"For people who don't code: how fast you get a working, hosted app from plain-language prompts.",d:[["Lovable",9.0],["Bolt",8.5],["Replit",8.4],["Antigravity",6.4],["Claude Code",5.6],["Cursor",5.4],["GitHub Copilot",5.0]]},
+val:{why:"Value: how much useful work the free plan and cheapest paid plan give you.",d:[["GitHub Copilot",9.0],["Antigravity",8.6],["Claude Code",7.8],["Replit",7.4],["Cursor",7.0],["Lovable",6.6],["Bolt",6.3]]}};
+const bars=document.getElementById("bars"),why=document.getElementById("why");
+const show=k=>{bars.innerHTML=S[k].d.map((r,i)=>`<div class="row${i==0?" lead":""}"><span class="rk">${i+1}</span><span class="nm">${esc(r[0])}</span><span class="bar"><i style="width:${r[1]*10}%"></i></span><span class="sc">${r[1].toFixed(1)}</span></div>`).join("");why.textContent=S[k].why;
+["dev","non","val"].forEach(x=>document.getElementById("t-"+x).setAttribute("aria-pressed",x==k));};
+["dev","non","val"].forEach(x=>document.getElementById("t-"+x).addEventListener("click",()=>show(x)));show("dev");
+
+const P=[["Cursor (Plus)",8,"Grok models only; Premium at $30 is the closest match to old Pro"],["Bolt (Lite)",9,"Pro at $25 gives 10M tokens"],["GitHub Copilot",10,"Pro; usage-based credits"],["Claude Code",20,"Pro; $17 a month billed yearly"],["Replit",20,"Core"],["Antigravity",20,"About $20 via Google AI Pro; check your country's price"],["Lovable",25,"Pro, 100 credits"]];
+document.getElementById("pbars").innerHTML=P.map(p=>`<div class="pb"><span class="nm">${esc(p[0])}</span><span class="bar"><i style="width:${p[1]/25*100}%"></i></span><span class="v">$${p[1]}</span><small>${esc(p[2])}</small></div>`).join("");
+const F=[["Claude Code","No","$200"],["Cursor","Yes, limited","$200 Ultra"],["GitHub Copilot","Yes","$100 Max"],["Antigravity","Yes","Google AI Ultra"],["Replit","Yes","$100 Pro"],["Lovable","Yes","Up to 10,000 credits"],["Bolt","Yes","Larger token tiers"]];
+document.getElementById("free").innerHTML=`<thead><tr><th>Tool</th><th>Free plan</th><th>Top individual tier</th></tr></thead><tbody>${F.map(f=>`<tr>${f.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody>`;
+
+const C=[["Claude Code","High","hi","Runs locally and asks before commands or edits. Hooks and permission rules can block risky actions. Team and Enterprise data is not used for training; check the training setting on Pro and Max."],
+["GitHub Copilot","High","hi","Most mature admin controls: content exclusion, audit logs, org policies and a filter for code matching public repos. The usual choice where IT must approve tools."],
+["Cursor","Medium-high","","Privacy mode keeps code from being stored for training. With the 2026 change of owner, have your security team re-check the data terms before using it for company code."],
+["Antigravity","Medium","","Agents can run terminal commands and drive a browser on their own, so set it to ask before acting. Business plans run under Google Cloud terms; the free tier does not."],
+["Replit","Medium","","Your code and secrets live on Replit's servers. Keep development and production databases separate and never let the agent touch production."],
+["Lovable","Medium","","Business adds SSO and data opt-out. Generated apps have shipped with Supabase row-level security switched off, so check it before launch."],
+["Bolt","Medium-low","lo","Code is generated and run in Bolt's cloud. Good for demos; anything going live needs a security review and proper authentication."]];
+document.getElementById("sec").innerHTML=C.map(c=>`<div class="sc2"><h3>${esc(c[0])}</h3><span class="lv ${c[2]}">${esc(c[1])}</span><p>${esc(c[3])}</p></div>`).join("");
+}
+</script>
+</body>
+</html>

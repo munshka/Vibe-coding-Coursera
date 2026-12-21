@@ -1,0 +1,41 @@
+Coursera | Vibe Coding with GitHub Copilot | Assignment Submission
+
+Scenario
+
+You are working as an AI-Assisted Developer at CodeSphere Labs, a mid-sized product company building internal SaaS tools. The engineering team has recently adopted GitHub Copilot, but usage is inconsistent and unstructured. Some developers rely heavily on AI without clear prompts, leading to unpredictable outputs. Others avoid AI altogether due to concerns about quality, security, and maintainability.
+
+The company is preparing to build a new Customer Insights Dashboard within eight weeks. Leadership wants to determine whether a structured AI-assisted development workflow can improve speed and code quality without increasing technical debt.
+
+Currently, the team faces the following challenges:
+
+Prompting and Output Reliability Challenges Developers use vague or inconsistent prompts. AI-generated outputs vary widely in structure and quality. There is no shared prompt pattern library. Refactoring AI-generated code often takes longer than writing manually.
+
+Context and Multi-File Development Challenges AI performs well for small functions but struggles across large codebases. Developers do not manage context intentionally. Feature development lacks structured decomposition into AI-manageable steps.
+
+Code Quality, Testing, and Security Concerns AI-generated code is not consistently validated. Testing workflows are not integrated into AI usage. There is no documented governance model for AI-assisted development.
+
+Workflow and Adoption Challenges Some engineers distrust AI tools. There is no standardized integration of Copilot into sprint workflows. Leadership wants measurable productivity improvements.
+
+CodeSphere Labs has asked you to design a structured AI-assisted development framework that integrates Vibe Coding principles, context engineering, GitHub Copilot workflows, and quality governance practices.
+
+The framework must be scalable, secure, transparent, and aligned with professional engineering standards. Human oversight and testing must remain central to the process.
+
+Your Task Write a strategic implementation plan (600–700 words) describing how you would design and deploy an end-to-end AI-assisted development workflow for the Customer Insights Dashboard project.
+
+Note: Please upload the file in .txt format.
+
+Guiding Points to Cover
+
+Structured Prompt Engineering Framework Explain how you will standardize prompt design across the team. Describe how structured prompts (roles, constraints, formatting, intent clarity) improve reliability. Explain how a reusable prompt pattern library will be created and maintained.
+
+Context Engineering and Multi-Step Development Strategy Explain how AI context will be managed across multiple files and features. Describe how complex tasks will be broken into smaller AI-manageable steps. Explain how comment-driven development and staged prompting will improve consistency.
+
+GitHub Copilot Integration into Engineering Workflow Describe how Copilot will be used for code generation, documentation, debugging, and refactoring. Explain how AI-assisted workflows will integrate into sprint planning and code reviews. Clarify how Copilot will augment—not replace—engineering expertise.
+
+Quality, Testing, and Security Governance Explain how AI-generated code will be validated. Describe testing strategies (unit tests, integration tests, manual review). Outline governance guardrails to prevent overreliance or insecure code usage. Explain how documentation and transparency will be maintained.
+
+Metrics, Adoption, and Continuous Optimization Identify measurable success metrics such as: Reduction in development time Decrease in refactoring effort Defect rate comparison Improved documentation consistency
+
+Explain how team feedback will refine workflows over time. Describe how leadership will evaluate pilot success before scaling adoption.
+
+Do you understand?.

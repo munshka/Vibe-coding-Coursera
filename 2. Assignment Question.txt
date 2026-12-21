@@ -1,0 +1,115 @@
+Scenario
+You are working as an AI-Assisted Developer at BuildFlow Labs, a mid-sized SaaS company building internal productivity tools. The engineering team has recently adopted Cursor (AI-powered IDE) and Antigravity (AI UI generation platform), but usage is inconsistent and largely unstructured.
+
+Some developers rely heavily on Cursor for code generation without clear prompts, resulting in inconsistent and sometimes inefficient code. Others experiment with Antigravity for UI creation but struggle with vague prompts, leading to generic or unusable interfaces. Meanwhile, a portion of the team avoids AI tools entirely due to concerns about code quality, maintainability, and long-term scalability.
+
+The company is preparing to build a new product called FlowBoard, a dashboard that visualizes project metrics, system performance, and team activity. Leadership wants to determine whether a structured AI-assisted development workflow can improve both development speed and output quality without increasing technical debt.
+
+Currently, the team faces the following challenges:
+
+1. Prompting and Output Reliability Challenges
+Developers use vague and inconsistent prompts in both Cursor and Antigravity. AI-generated code and UI vary significantly in quality and structure. There is no shared prompt template library across the team. Refactoring poor AI outputs often takes longer than writing code or UI manually.
+
+2. Context and Multi-File Development Challenges
+Cursor works well for isolated functions but struggles with large, multi-file features. Developers do not provide structured context using tools like @-mentions or Composer mode. Complex features are not broken into smaller AI-manageable steps. UI generation lacks alignment with backend logic and application structure.
+
+3. Code Quality, UI Quality, and Validation Concerns
+AI-generated code is not consistently tested or validated. Generated UI often requires significant manual refinement. There is no standardized review or validation workflow for AI outputs. No governance model exists for responsible AI-assisted development.
+
+4. Workflow and Adoption Challenges
+Some engineers distrust AI tools due to inconsistent results. There is no standardized way to integrate Cursor and Antigravity into sprint workflows. Leadership wants measurable improvements in speed, consistency, and quality.
+
+BuildFlow Labs has asked you to design a structured AI-assisted development framework that integrates:
+
+ Cursor (code generation, refactoring, multi-file workflows) 
+
+ Antigravity (UI generation and iteration) 
+
+ Prompt engineering best practices 
+
+ Context engineering strategies 
+
+ Quality validation and governance practices 
+
+The framework must be scalable, repeatable, context-aware, and human-reviewed, while aligning with professional engineering standards.
+
+Your Task
+Write a strategic implementation plan (600–700 words) describing how you would design and deploy an end-to-end AI-assisted development workflow for the FlowBoard dashboard project.
+
+Note: Please upload the solution in .txt format.
+
+Guiding Points to Cover
+1. Structured Prompt Engineering Framework
+Explain how you will standardize prompt design across the team for both Cursor and Antigravity. Describe how structured prompts (role definition, constraints, intent clarity, formatting) improve output reliability. Explain how a reusable prompt template library will be created and maintained for:
+
+ Code generation 
+
+ Refactoring 
+
+ UI generation 
+
+2. Context Engineering and Multi-Step Development Strategy
+Explain how context will be managed across files using Cursor features such as:
+
+ @-mentions 
+
+ Codebase navigation 
+
+ Composer mode 
+
+Describe how complex features will be broken into smaller AI-manageable steps. Explain how comment-driven development and staged prompting improve consistency and reduce ambiguity.
+
+3. Cursor and Antigravity Workflow Integration
+Describe how:
+
+ Cursor will be used for code generation, debugging, refactoring, and documentation 
+
+ Antigravity will be used for UI generation, prototyping, and iteration 
+
+Explain how these tools will be integrated into:
+
+ Daily development workflows 
+
+ Sprint planning 
+
+ Code and design reviews 
+
+Clarify how AI tools augment—not replace—engineering and design expertise.
+
+4. Quality, Testing, and Validation Governance
+Explain how AI-generated code and UI will be validated through:
+
+ Unit testing and basic validation 
+
+ Error handling and edge-case consideration 
+
+ Code and UI review checklists 
+
+ Manual refinement and approval 
+
+Outline governance guardrails to:
+
+ Prevent overreliance on AI 
+
+ Ensure maintainability and performance 
+
+ Maintain transparency in AI-assisted contributions 
+
+5. Metrics, Adoption, and Continuous Optimization
+Identify measurable success metrics such as:
+
+ Reduction in development time 
+
+ Improved consistency in code and UI outputs 
+
+ Reduced refactoring effort 
+
+ Lower defect rates during review 
+
+Explain how:
+
+ Developer feedback will refine prompt templates and workflows 
+
+ Teams will iteratively improve AI usage practices 
+
+ Leadership will evaluate pilot success before scaling adoption
